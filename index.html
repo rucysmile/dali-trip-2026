@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>2026 廣州・大理・深圳 9天8夜隨行手冊</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE8;
+      --primary: #1B5E6F;
+      --primary-light: #E7F2F5;
+      --accent: #C86D3B;
+      --accent-light: #FDF1EA;
+      --danger: #B83B3B;
+      --danger-light: #FDECEC;
+      --ok: #2D6A4F;
+      --ok-light: #EAF5EF;
+      --text: #1F2933;
+      --text-muted: #52606D;
+      --border: #E4DFD5;
+      --shadow: 0 4px 16px rgba(31, 41, 51, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #164C5A 0%, #247285 100%);
+      color: #FFF;
+      padding: 22px 18px 18px;
+    }
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 15px;
+      opacity: 0.92;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px 0;
+    }
+
+    /* Top Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--surface-soft);
+      padding: 6px;
+      border-radius: 14px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 11px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Flight Alert Accordion */
+    .flight-banner {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .flight-banner-head {
+      width: 100%;
+      border: none;
+      background: var(--danger-light);
+      color: #7D1E1E;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .flight-banner-body {
+      padding: 14px 16px;
+      display: none;
+      font-size: 15.5px;
+    }
+    .flight-banner.open .flight-banner-body {
+      display: block;
+    }
+    .flight-row {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      margin-bottom: 10px;
+    }
+    .flight-row:last-child { margin-bottom: 0; }
+    .tag-ok {
+      display: inline-block;
+      background: var(--ok-light);
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .tag-warn {
+      display: inline-block;
+      background: var(--danger-light);
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Day Selector Pills */
+    .day-pills-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 6px 0 10px;
+    }
+    .day-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .day-pills::-webkit-scrollbar { display: none; }
+    .day-pill {
+      flex: 0 0 auto;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-align: center;
+      min-width: 82px;
+      transition: all 0.15s ease;
+    }
+    .day-pill .d-num {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .day-pill .d-date {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .day-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFF;
+    }
+    .day-pill.active .d-num {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .day-header h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      color: var(--primary);
+      line-height: 1.35;
+    }
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 15.5px;
+      margin-top: 8px;
+    }
+    .warn-box {
+      background: var(--danger-light);
+      border-left: 4px solid var(--danger);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 15.5px;
+      margin-top: 8px;
+    }
+
+    /* Stay card inside day */
+    .stay-mini {
+      background: var(--primary-light);
+      border: 1px solid #C5DCE3;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .stay-mini-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .stay-mini-note {
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    /* Timeline */
+    .timeline-item {
+      position: relative;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .time-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .timeline-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+    .timeline-desc {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .timeline-desc ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    .timeline-desc li { margin-bottom: 4px; }
+
+    /* Amap & Link Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .amap-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #EEF6FF;
+      color: #0D5BD9;
+      border: 1px solid #C2DCFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      min-height: 38px;
+    }
+    .amap-btn:active { opacity: 0.75; }
+    .ext-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      min-height: 38px;
+    }
+
+    /* Guides collapsible */
+    .guide-details summary {
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px 0;
+    }
+    .guide-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+    .guide-list li { margin-bottom: 8px; }
+    .guide-list a {
+      color: #0D5BD9;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Checklist */
+    .check-group-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .progress-bar-wrap {
+      background: var(--surface-soft);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+    .progress-bar-fill {
+      background: var(--ok);
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .reset-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">2026/12/05 – 12/13 ・ 3 人活力慢遊</div>
+      <h1>廣州・大理・深圳 隨行手冊</h1>
+      <p>點擊藍色「📍 高德導航」按鈕即可在手機開啟高德地圖定位</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Top Mode Switcher -->
+    <nav class="mode-tabs" aria-label="主要切換">
+      <button class="mode-btn active" onclick="switchMode('itinerary', this)">📅 每日行程</button>
+      <button class="mode-btn" onclick="switchMode('stays', this)">🏨 住宿總覽</button>
+      <button class="mode-btn" onclick="switchMode('checklist', this)">✅ 行前清單</button>
+    </nav>
+
+    <!-- Flight & Luggage Key Alert -->
+    <section class="flight-banner" id="flightBanner">
+      <button class="flight-banner-head" onclick="document.getElementById('flightBanner').classList.toggle('open')">
+        <span>✈️ 航班與行李直掛關鍵提醒（點擊展開）</span>
+        <span>▾</span>
+      </button>
+      <div class="flight-banner-body">
+        <div class="flight-row">
+          <div><strong>去程｜12/05 (六) – 12/06 (日)</strong> <span class="tag-ok">✓ 行李直掛大理</span></div>
+          <div>• 12/05 <code>15:30</code> 桃園 T2 ➔ <code>17:40</code> 廣州白雲 T2（南航 CZ3098）</div>
+          <div>• 12/06 <code>07:25</code> 廣州白雲 T2 ➔ <code>10:20</code> 大理鳳儀機場（南航 CZ6277）</div>
+          <div style="color:var(--text-muted);font-size:14.5px;margin-top:4px;">💡 12/05 廣州過夜拿不到大行李，每人務必準備 <strong>1 個過夜隨身包</strong>！</div>
+        </div>
+        <div class="flight-row">
+          <div><strong>回程｜12/12 (六) – 12/13 (日)</strong> <span class="tag-warn">⚠️ 勿直掛桃園！</span></div>
+          <div>• 12/12 <code>10:45</code> 大理 ➔ <code>13:10</code> 深圳寶安 T3（南航 CZ8704）</div>
+          <div>• 12/13 <code>10:30</code> 深圳寶安 T3 ➔ <code>12:25</code> 桃園 T2（南航 CZ3087）</div>
+          <div style="color:var(--danger);font-size:14.5px;margin-top:4px;font-weight:600;">🚨 12/12 在大理報到時務必告訴地勤：「行李只掛到深圳 SZX，勿直掛桃園！」</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: DAILY ITINERARY -->
+    <section id="view-itinerary">
+      <div class="day-pills-wrap">
+        <div class="day-pills" id="dayPills"></div>
+      </div>
+      <div id="dayContent"></div>
+    </section>
+
+    <!-- VIEW 2: STAYS -->
+    <section id="view-stays" class="hidden"></section>
+
+    <!-- VIEW 3: CHECKLIST -->
+    <section id="view-checklist" class="hidden"></section>
+  </main>
+
+  <script>
+    const amap = (q) => `https://ditu.amap.com/search?query=${encodeURIComponent(q)}`;
+
+    const staysData = [
+      {
+        dates: "12/05（1 晚）",
+        name: "廣州高斯公寓（白雲國際機場蓮塘地鐵站店）",
+        area: "廣州市花都區迎賓大道 163 號高晟廣場 A2 棟 14 樓",
+        highlights: [
+          "近地鐵 9 號線「蓮塘站」C 出口（步行約 5 分鐘），9 號線轉 3 號線可達白雲機場。",
+          "配合 12/06 早上 07:25 早班機，入住時務必向櫃檯預約免費送機班車。"
+        ],
+        links: [
+          { label: "📍 高斯公寓定位", url: amap("广州高斯公寓白云国际机场莲塘地铁站店") },
+          { label: "📍 地鐵蓮塘站", url: amap("广州地铁莲塘站") }
+        ]
+      },
+      {
+        dates: "12/06（1 晚）",
+        name: "塵微·逸尚 Loyia Cwise 御璟庭院美宿（大理古城店）",
+        area: "大理古城南門外圍「文獻路」商圈（近松間月、大理永林客棧旁）",
+        highlights: [
+          "步行 5–8 分鐘進古城南門，免走崎嶇石板路，路邊即可叫滴滴專車。",
+          "隔天 12/07 換宿同在文獻路的「慢庭」，今晚只需取出睡衣與隔天換洗衣物。"
+        ],
+        links: [
+          { label: "📍 塵微·逸尚定位", url: amap("尘微逸尚御璟庭院美宿大理古城店") },
+          { label: "🏨 攜程頁面", url: "https://hotels.ctrip.com/hotels/116791823.html?cityid=36#ctm_ref=www_hp_bs_lst", ext: true }
+        ]
+      },
+      {
+        dates: "12/07–12/08（2 晚）",
+        name: "大理古城慢庭私享庭院",
+        area: "大理市大理鎮南門村委會文獻路 151 號",
+        highlights: [
+          "家庭大套房（雙房雙衛浴約 85㎡），3 人早晚洗漱免搶廁所！",
+          "房內配獨立洗衣機、烘衣機、冰箱、微波爐、加濕器，管家協助搬行李。",
+          "叫車停在文獻路 151 號巷口走幾步即達，清幽安靜。"
+        ],
+        links: [
+          { label: "📍 慢庭私享庭院定位", url: amap("大理古城慢庭私享庭院") },
+          { label: "🏨 攜程頁面", url: "https://hotels.ctrip.com/hotels/110254770.html?cityid=36#ctm_ref=www_hp_bs_lst", ext: true }
+        ]
+      },
+      {
+        dates: "12/09–12/11（3 晚）",
+        name: "汀嶼海岸美居（洱海公園興盛大橋店）",
+        area: "大理市太和街道大關邑社區一組洱河北路 15 號（下關）",
+        highlights: [
+          "距離大理高鐵站車程僅約 10 分鐘，12/11 搭動車去巍山超近！",
+          "全落地窗看西洱河與興盛大橋夜景，樓下即大關邑商業街與早夜市。",
+          "⚠️ 建議入住備註：高樓層、無煙且朝內／較安靜的房型。"
+        ],
+        links: [
+          { label: "📍 汀嶼海岸美居定位", url: amap("汀屿海岸美居洱海公园兴盛大桥店") }
+        ]
+      },
+      {
+        dates: "12/12（1 晚）",
+        name: "悅美四季酒店（深圳寶安國際機場店）",
+        area: "深圳市寶安區航城街道三圍社區航空路 3 號兆豐工業園 A 棟 1 層",
+        highlights: [
+          "距深圳寶安機場 T3 車程約 10–15 分鐘，提供 24 小時免費接送機（需提前 1 天電話預約）。",
+          "鄰近地鐵 1 號線「固戍站」，同生活圈就是營業至 22:30 的 Cee hoom 女裝市集！"
+        ],
+        links: [
+          { label: "📍 悅美四季酒店定位", url: amap("悦美四季酒店深圳宝安国际机场店") },
+          { label: "📍 地鐵固戍站", url: amap("深圳地铁固戍站") }
+        ]
+      }
+    ];
+
+    const daysData = [
+      {
+        id: "day0",
+        label: "Day 0",
+        date: "12/05 (六)",
+        title: "桃園起飛 ➔ 廣州白雲 T2 隔夜轉機",
+        summary: "隔夜中轉且隔天 07:25 早班機，重點是快速入境、就近在花都吃晚餐、21:30 前休息。",
+        stayIdx: 0,
+        items: [
+          {
+            time: "13:00–13:30",
+            title: "抵達桃園機場 T2 報到託運",
+            desc: "辦理南航 CZ3098 登機，確認行李條直掛終點為 <strong>DLU（大理）</strong>。所有行動電源、相機電池、藍牙耳機一律隨身手提。"
+          },
+          {
+            time: "15:30–17:40",
+            title: "桃園 T2 ➔ 廣州白雲國際機場 T2",
+            desc: "南航 CZ3098（飛行 2 小時 10 分，機上提供點心）。",
+            maps: [{ label: "廣州白雲機場 T2", q: "广州白云国际机场T2航站楼" }]
+          },
+          {
+            time: "17:40–19:15",
+            title: "入境通關 ➔ 入住【廣州高斯公寓】",
+            desc: "行李直掛大理免等轉盤！出關後可搭公寓免費接機、滴滴打車（15–20 分鐘至高晟廣場）或地鐵 3 號線轉 9 號線至「蓮塘站」C 口。<br><strong>Check-in 必做</strong>：向櫃檯確認隔天早上 <code>05:30–05:45</code> 免費早班機送機集合地點。",
+            maps: [
+              { label: "廣州高斯公寓", q: "广州高斯公寓白云国际机场莲塘地铁站店" },
+              { label: "地鐵蓮塘站", q: "广州地铁莲塘站" }
+            ]
+          },
+          {
+            time: "19:30–21:00",
+            title: "晚餐（花都區就近吃粵菜／茶點）",
+            desc: "不拉車進廣州市區（單程就要 50 分鐘），建議直接在樓下 <strong>高晟廣場</strong> 吃燒臘／砂鍋粥，或搭地鐵 1–2 站去 <strong>花都廣場／駿壹萬邦廣場</strong>。",
+            maps: [
+              { label: "高晟廣場", q: "广州花都高晟广场" },
+              { label: "花都駿壹萬邦廣場", q: "广州花都骏壹万邦广场" }
+            ]
+          },
+          {
+            time: "21:30",
+            title: "盥洗就寢（設 04:45–05:00 鬧鐘）",
+            desc: "把過夜隨身包與台胞證放在順手處，早點睡養足精神。"
+          }
+        ],
+        guides: [
+          { title: "痞客邦｜南航廣州白雲機場隔夜轉機實戰（行李直掛＋T2動線）", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGiNorsZdceCWVgS1n-Qb15QfpQZQB_7MU4YKxkmZAoUKdrkpAebzotgd0nYdEvHDI-0IYVlgjXmIgwafofhUoAsqyPy6sBUQwhe0vDfr2l3Ek48iPIVDerbMn1SXRwfHho3-a8QpgH06oyk9Ik" },
+          { title: "背包客棧｜白雲機場轉機進市區 vs 機場周邊休息討論", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHhKl5_YHjZ2SDiTJqDcX8aVKWspeAwHewXI9ycdKu9P1gAidaxav3Uq0dqRJaa27zO2l0cnFHfdQqe1jHq582vTZMg1nsg4SYQlvk1XmUhGTTm8UWLYjIDjj6uFWBXuWQIrqrlZE_eNbnW5s2GHs1NY7ZSmw==" }
+        ]
+      },
+      {
+        id: "day1",
+        label: "Day 1",
+        date: "12/06 (日)",
+        title: "早班機抵大理 ➔ 塵微·逸尚 ➔ 古城老巷＆火塘",
+        summary: "早上 05:00 起床搭機較累，落地大理後吃頓舒服的午餐＋回「塵微·逸尚」午睡 1.5–2 小時，傍晚再進古城老巷散步。",
+        stayIdx: 1,
+        items: [
+          {
+            time: "05:00–07:25",
+            title: "退房搭送機班車 ➔ 白雲機場 T2 登機",
+            desc: "國內線安檢較嚴，行動電源與液體依規定過檢；可在候機區買熱咖啡墊胃。"
+          },
+          {
+            time: "07:25–10:20",
+            title: "廣州 T2 ➔ 大理鳳儀機場（DLU）",
+            desc: "南航 CZ6277（2 小時 55 分），機上正好補眠！",
+            maps: [{ label: "大理鳳儀機場", q: "大理凤仪机场" }]
+          },
+          {
+            time: "10:20–12:15",
+            title: "領大件行李 ➔ 滴滴專車直達【塵微·逸尚】",
+            desc: "車程約 45–50 分鐘（車資約 ¥70–90），專車可直達文獻路門口免拖石板路。因明早換去同條路的「慢庭」，今晚只需取出當晚與明天換洗衣物。",
+            maps: [{ label: "塵微·逸尚", q: "尘微逸尚御璟庭院美宿大理古城店" }]
+          },
+          {
+            time: "12:15–13:45",
+            title: "午餐：質感庭院雲南菜／文獻路美食",
+            desc: "<ul><li><strong>萶苼 chunsheng</strong>（新民路天主教堂旁，蒼山薄荷牛肉卷、百香果酸湯魚；若排隊太長建議改就近吃）</li><li><strong>文獻路免排隊備選</strong>：雲板扎、清宏私廚、老漁家石板燒（南門店）</li></ul>",
+            maps: [
+              { label: "萶苼 chunsheng", q: "萶苼大理古城" },
+              { label: "雲板扎", q: "云板扎大理古城" },
+              { label: "清宏私廚", q: "清宏私厨大理" },
+              { label: "老漁家石板燒", q: "老渔家石板烧大理南门店" }
+            ]
+          },
+          {
+            time: "14:00–16:00",
+            title: "回【塵微·逸尚】午睡補眠",
+            desc: "補足早起睡眠並適應大理 2,000 公尺海拔，多喝溫水、擦保濕。"
+          },
+          {
+            time: "16:00–18:30",
+            title: "大理古城「南門 ➔ 文藝老巷」慢步",
+            desc: "避開人擠人的復興路主街：步行進 <strong>古城南門</strong> ➔ <strong>新民路天主教堂</strong>（白族三滴水門頭＋中西合璧）➔ <strong>玉洱路</strong> ➔ <strong>五華樓</strong>（可順逛床單廠藝術區體驗甲馬拓印）。",
+            maps: [
+              { label: "大理古城南門", q: "大理古城南门" },
+              { label: "新民路天主教堂", q: "大理古城天主教堂" },
+              { label: "玉洱路", q: "大理古城玉洱路" },
+              { label: "五華樓", q: "大理古城五华楼" }
+            ]
+          },
+          {
+            time: "18:30–20:30",
+            title: "晚餐：冬夜暖胃・火塘烤肉＆菌湯鍋",
+            desc: "文獻路首選 <strong>滇菌肴野生菌火塘</strong>（吃完走 3 分鐘回民宿），或古城 <strong>邊寨馬鈴</strong>、<strong>火塘印象</strong>、<strong>老青莎</strong>（吃菌菇務必依計時器煮熟透）。",
+            maps: [
+              { label: "滇菌肴野生菌火塘", q: "滇菌肴野生菌火塘大理" },
+              { label: "邊寨馬鈴", q: "边寨马铃大理" },
+              { label: "火塘印象", q: "火塘印象野生菌庭院火锅大理" },
+              { label: "老青莎", q: "老青莎大理" }
+            ]
+          }
+        ],
+        guides: [
+          { title: "Trip.com｜大理鳳儀機場到古城交通方式比較", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcvMsYuNFDYQ7qWHMkMoE54sOLHXNuK3WhrHq4gKmMlLrj07LnYtqDmcCTh83Eh3XTCXOa1kPRU28hAzyXCiWFw_m6XzyCVrIl2bZ8hJjPXWPnhQ_D4NWdoWvHIZb2lclhq84in96znQlnE2juNI9cWLMXwrh0r3CNjh_mcLGlmQTiI5CZtwWB_-E_BZE=" },
+          { title: "Go Travelling World｜南門 ➔ 文獻路 ➔ 天主教堂 ➔ 玉洱路遊記", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE7akDzxPL_a9fpQFYNF4L3tDYP9jTZQkwIFeDNfsiZdCQ4eCWKI-tcpp-A1VTD6PDKJv2T2trzafbADOEICTd7grCh0J1SbJe_hgE_MNttjFt5X_6MxG809Oi1fC8YnpwRcRNo_Lp0q5mIXXAQMhV8858pTgavZA==" },
+          { title: "Patienceru｜野生菌火鍋＋火塘烤肉實測遊記", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH-qh610kYuM0WV8HZVak5AjPNJxVxxwZaDBGTaeD5X4gxOEk73oKr8cXAh5ModmE5wyzecxLKOAIRf9EvIN2v1C_6O45TL8Z6S-ZhUBPWjGEcVZFJlObyE4nsza9QmEcY7JYJSKTS9A7Vv16EVvP2IA-EoIpwRiCWtuKYkWpIGU10c4gglXHHKRNG1E-Mr6KgBiHovN-RRs4DcvnTwC7IuedtA082PHExaLCfoHRa9mSOGsi8C53hcXFJtNWwfmjEda6NzJByGHaGcQ_atuA9EtrIdrbYRZTYGR27ouEbMw-aFj7fwnZLqgPKaA3HLhqzYkntsqIJV2fcQgQZxlrliNGxKkdFjANNyWaJngTGpsShhfLnks5vVublN" }
+        ]
+      },
+      {
+        id: "day2",
+        label: "Day 2",
+        date: "12/07 (一)",
+        title: "換宿慢庭 ➔ 洱海西岸（龍龕紅杉・喜洲古鎮）",
+        summary: "已做減法（去除扎染），節奏非常從容！12 月生態廊道禁止人工投餵紅嘴鷗，靜靜欣賞拍照即可；16:00 輕鬆回慢庭洗烘衣物。",
+        stayIdx: 2,
+        items: [
+          {
+            time: "08:00–08:30",
+            title: "退房換宿：塵微·逸尚 ➔ 慢庭寄放行李",
+            desc: "同在文獻路，把行李送到 151 號「慢庭私享庭院」寄放後輕裝出發。",
+            maps: [{ label: "慢庭私享庭院", q: "大理古城慢庭私享庭院" }]
+          },
+          {
+            time: "08:30–09:45",
+            title: "龍龕碼頭：冬日限定「紅杉林 × 紅嘴鷗」",
+            desc: "💡 滴滴導航設 <strong>「龍龕遊客服務中心」</strong> 離核心紅杉林最近！把握 09:30 前柔和順光拍攝水杉與紅嘴鷗。",
+            maps: [
+              { label: "龍龕遊客服務中心", q: "大理龙龛游客服务中心" },
+              { label: "龍龕碼頭", q: "大理龙龛码头" }
+            ]
+          },
+          {
+            time: "09:45–11:15",
+            title: "洱海生態廊道：龍龕 ➔ 才村 ➔ 磻溪 S 彎",
+            desc: "廊道禁行汽車，最推薦搭 <strong>官方觀光電瓶車</strong>（招手即停，單站約 ¥10）或租 <strong>單人電輔助力車</strong>（約 ¥15–20/小時），沿途在臨水咖啡館歇腳看海。",
+            maps: [
+              { label: "才村碼頭", q: "大理才村码头" },
+              { label: "磻溪村 S 彎", q: "大理磻溪村S弯" }
+            ]
+          },
+          {
+            time: "11:45–13:30",
+            title: "喜洲古鎮：破酥粑粑 ＆ 白族風味午餐",
+            desc: "四方街買剛烤出爐的 <strong>喜洲破酥粑粑</strong>（玫瑰紅糖甜口＋蔥花肉末鹹口各一分食）、烤乳扇，正餐可吃白族酸辣魚、老奶洋芋或 <strong>喜穰·海舌半島觀景餐廳</strong>。",
+            maps: [
+              { label: "喜洲四方街", q: "喜洲古镇四方街" },
+              { label: "喜穰觀景餐廳", q: "喜穰海舌半岛观景餐厅" }
+            ]
+          },
+          {
+            time: "13:30–15:45",
+            title: "喜洲輕鬆慢遊：嚴家大院 ➔ 轉角樓 ➔ 田園午茶",
+            desc: "<ul><li><strong>嚴家大院博物館</strong>：看白族「三坊一照壁」豪宅（約 45 分鐘）</li><li><strong>轉角樓</strong>：經典弧形老宅街景（約 20 分鐘）</li><li><strong>喜林苑黃牆＆田咖啡</strong>：喝雲南小粒咖啡看蒼山雪頂與冬麥嫩苗（約 1 小時）</li><li><em>彈性加碼</em>：體力好可順路去廊橋或海舌生態公園散步 30 分鐘</li></ul>",
+            maps: [
+              { label: "嚴家大院", q: "喜洲严家大院" },
+              { label: "喜洲轉角樓", q: "喜洲古镇转角楼" },
+              { label: "喜林苑黃牆", q: "大理喜洲喜林苑" },
+              { label: "田咖啡", q: "田咖啡喜洲" },
+              { label: "廊橋", q: "大理古城廊桥" }
+            ]
+          },
+          {
+            time: "16:00–19:30",
+            title: "回【慢庭】進房洗烘衣物 ＋ 古城／文獻路晚餐",
+            desc: "16:00 搭滴滴回慢庭（約 30 分鐘），把換洗衣物丟進房內<strong>獨立洗烘機</strong>，晚上吃 <strong>再回首涼雞米線</strong> 或文獻路 <strong>雲板扎／清宏私廚</strong>。",
+            maps: [
+              { label: "再回首涼雞米線", q: "再回首凉鸡米线大理古城" },
+              { label: "慢庭私享庭院", q: "大理古城慢庭私享庭院" }
+            ]
+          }
+        ],
+        guides: [
+          { title: "Trip.com｜12 月大理洱海西岸攻略（紅杉林、觀光車／電輔車）", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhwKWZVRgcQ1Ulg94eA9-DJmeo4vX4s3UrcelOgXw8HTRsZMEvVkxrDosI0SEJR8zhXcAT12g4tG6aflde7KyeFzY-XIjFQzimZJDI6mMNoq85pj2q-sX7W1HRgjS370TdT3YKr5FUHXMMMWjwTRNH7DmPzPM=" },
+          { title: "Trip.com｜12 月喜洲古鎮遊記（冬日氣候與喜林苑咖啡）", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHm7vFmAQUinMpf2WKztlGscK9v3NtKxQ_Da3Z6iwxiCIVbBBeF0yogX3PHU2rmdR22uY5ngNcIsoDytrhEBT0YzvNmxwVoWcrj35Ba63VZhJ7jv7_Sgjz3iY-ehkvKpLxKgpYVumrDMEt55rE7dZmthxGXR5bXNpnMAA==" }
+        ]
+      },
+      {
+        id: "day3",
+        label: "Day 3",
+        date: "12/08 (二)",
+        title: "慢庭出發 ➔ 洱海東岸（雙廊・太陽宮・理想邦日落）",
+        summary: "由北向南順時針不回頭！建議請慢庭管家代約 3 人包車一日遊（約 ¥300–400/車），隨叫隨走最省力。海邊風大務必帶防風外套與墨鏡。",
+        stayIdx: 2,
+        items: [
+          {
+            time: "09:00–09:50",
+            title: "從【慢庭私享庭院】出發前往雙廊",
+            desc: "沿洱海北岸前往雙廊古鎮，車程約 45–50 分鐘（約 48 公里）。",
+            maps: [{ label: "雙廊古鎮", q: "大理双廊古镇" }]
+          },
+          {
+            time: "10:00–12:00",
+            title: "雙廊古鎮 ＆ 楊麗萍太陽宮藝術空間",
+            desc: "免費場（09:00–12:00）需前一天 12:00/24:00 微信搶約；<strong>沒搶到可現場消費 ¥128/位下午茶直接入內不限時</strong>！內部台階較陡，請注意腳步。",
+            maps: [{ label: "楊麗萍太陽宮", q: "杨丽萍太阳宫艺术空间" }]
+          },
+          {
+            time: "12:00–13:30",
+            title: "雙廊海景午餐／午茶：木夕大里點心園",
+            desc: "大建旁村人氣親水露台，邊看洱海邊吃點心；或於雙廊主街吃白族酸辣魚、水性楊花湯。",
+            maps: [
+              { label: "木夕大里點心園", q: "木夕大理点心园" },
+              { label: "雙廊大建旁村", q: "双廊大建旁村" }
+            ]
+          },
+          {
+            time: "14:00–14:35",
+            title: "小普陀（12 月紅嘴鷗聚集點）",
+            desc: "袖珍觀音閣小島，12 月會有大批紅嘴鷗盤旋，停留拍照約 30 分鐘。",
+            maps: [{ label: "小普陀", q: "大理小普陀" }]
+          },
+          {
+            time: "15:00–16:15",
+            title: "文筆村（半山腰懸崖海景咖啡・彈性）",
+            desc: "俯瞰蒼洱全景，可在扶光里等懸崖咖啡館歇腳；若想早點去理想邦或讓長輩多休息，可直接略過這站。",
+            maps: [
+              { label: "文筆村", q: "大理文笔村" },
+              { label: "扶光里咖啡", q: "扶光里大理文笔村" }
+            ]
+          },
+          {
+            time: "16:45–18:15",
+            title: "理想邦（大理聖托里尼）看夕陽＆藍調",
+            desc: "16:45–18:00 光線最柔美，夕陽把純白地中海風建築染成金色，拍完直接返程。",
+            maps: [{ label: "理想邦", q: "大理理想邦" }]
+          },
+          {
+            time: "18:15–19:30",
+            title: "返回【慢庭】＆ 文獻路晚餐",
+            desc: "車程約 35–40 分鐘回到文獻路，就近吃熱騰騰的菌湯／雲南菜，回 85㎡ 大套房泡澡整理行李。",
+            maps: [{ label: "滇菌肴", q: "滇菌肴野生菌火塘大理" }]
+          }
+        ],
+        guides: [
+          { title: "Trip.com｜12月洱海東岸一日遊全攻略（雙廊、小普陀、理想邦）", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHuw3LezjcxeE7BmkdPBoOqDxMHhvIwlQi6YdHvUwO3qYWV3lvH521CTeGFiAv6fsXm52WBwyWMUTLFYsfzZQ6vF78YJBXXjIrozW4Anjy9kGmIZ8uKBL9O5dQX1-j7K76zWXuOha29zyKyl34MGjeFy1rqs0O9398ANEIEZQZnXVwtlGPz" },
+          { title: "Trip.com｜楊麗萍太陽宮免費預約規則與下午茶替代方案", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFI-rXq2GETOC8YutVGL_KUb52AI3HUMbLJUq9nf3rmGsfbPy6_H-H6Mvu2iXp5cgSJ__8stXraUFo4hnTUn_L339AsWcbMdSVVABGFcBttfNuTfSjWnWzercuWOuGKJ47kuYzP8EDwLUXwKkyIaZmainR1wA==" }
+        ]
+      },
+      {
+        id: "day4",
+        label: "Day 4",
+        date: "12/09 (三)",
+        title: "古城文創補遺 ➔ 換宿下關「汀嶼海岸美居」➔ 興盛大橋",
+        summary: "休養發呆日！不爬山、留腳力給明天（12/10 石門關）。上午逛在地早市與文創園、中午吃老字號梅子井，下午早早進駐下關看江景與興盛大橋夜景。",
+        stayIdx: 3,
+        items: [
+          {
+            time: "08:30–09:30",
+            title: "睡到自然醒 ➔ 慢庭退房寄行李",
+            desc: "在慢庭多肉庭院喝茶，大件行李先寄放櫃檯，輕裝散步進古城。"
+          },
+          {
+            time: "09:45–11:45",
+            title: "北門菜市場 ➔ 床單廠藝術區",
+            desc: "<ul><li><strong>北門菜市場</strong>（09:00–11:00 最熱鬧）：買便宜雲南當季水果、烤乳扇、燒餌塊。</li><li><strong>床單廠藝術區</strong>（大理 798）：紅磚老廠房改建的獨立書店、銀飾與文創選物小店。</li></ul>",
+            maps: [
+              { label: "北門菜市場", q: "大理北门菜市场" },
+              { label: "床單廠藝術區", q: "大理床单厂艺术区" }
+            ]
+          },
+          {
+            time: "11:45–13:30",
+            title: "午餐：百年古院「梅子井酒家」",
+            desc: "大眾點評長年高分！必點：<strong>梅子扣肉、瓦片烤肉、酸木瓜煮魚、茉莉花炒蛋</strong>＋自釀青梅酒。",
+            maps: [{ label: "梅子井酒家", q: "大理梅子井酒家" }]
+          },
+          {
+            time: "13:45–16:30",
+            title: "回慢庭拿行李 ➔ 入住下關【汀嶼海岸美居】午休",
+            desc: "搭滴滴車程約 25–30 分鐘直達飯店。Check-in 時記得備註安排<strong>高樓層、無煙且朝內／較安靜房型</strong>，順便確認明天 12/10 去石門關的交通。",
+            maps: [{ label: "汀嶼海岸美居", q: "汀屿海岸美居洱海公园兴盛大桥店" }]
+          },
+          {
+            time: "16:45–18:30",
+            title: "興盛大橋：紅嘴鷗 ➔ 日落金光 ➔ 藍調夜景",
+            desc: "距飯店僅約 0.5 km，步行即達。橋上風大（下關素稱風城），務必穿防風外套＋圍巾；夜景燈約 20:30 前熄燈，建議 18:30 前拍完。",
+            maps: [{ label: "興盛大橋", q: "大理兴盛大桥" }]
+          },
+          {
+            time: "18:45–20:15",
+            title: "晚餐：大關邑商業街／夜市（飯店樓下）",
+            desc: "在地平價生活圈，選擇多又實惠！晚上回房打包明天石門關裝備（防滑鞋、外套、<strong>泳衣</strong>）。",
+            maps: [{ label: "大關邑商業街", q: "大理大关邑" }]
+          }
+        ],
+        guides: [
+          { title: "Trip.com｜梅子井酒家菜色實測與梅子酒評價", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH4wPRnpn8e4vjtPfVQkH0GGjWzXXhAklY7WGYyP94xceB4SjR2-oXuqlt11vtQ7JVWipA0wdeLzjybJrlyEOhiP5gYRAt01-jQK6Q9iVoXIYIDchFdV7Vc6rfdbhkfZpusqUxWpPiUoWmXItQNFNobfB1Auto0u2ymML6E0cfaLj9Gu9DM8Bke" },
+          { title: "Trip.com｜下關興盛大橋日落、藍調夜景機位與安全提醒", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG8CQzCGufkGCKg-puBbozIT5A5dwKoQxYZqtCvQ3cz2oJJjf0hRJmR4T_Ib6Tcc-c774Gv-tlKPg72k0zVHJeZkNCnQ8tJOG31f2BtJT69xJh0Xqvqeiw7GD_YG0HOp9SXUIRgkGQ_hoa2hff8dS7f5wfQBH0=" }
+        ]
+      },
+      {
+        id: "day5",
+        label: "Day 5",
+        date: "12/10 (四)",
+        title: "下關出發 ➔ 蒼山石門關峽谷 ＆ 山谷硫磺溫泉",
+        summary: "從下關「汀嶼海岸美居」去蒼山西坡比古城出發更順路！不求走完全程，以 2–3 小時省力看景為上限，15:00–15:30 返程避開天黑降溫。",
+        stayIdx: 3,
+        items: [
+          {
+            time: "08:45–10:30",
+            title: "下關出發前往【蒼山石門關景區】",
+            desc: "<ul><li><strong>包車／滴滴（最推）</strong>：走大漾雲高速約 40–50 分鐘直達景區。</li><li><strong>高鐵＋網約車</strong>：飯店 10 分鐘到大理站 ➔ 動車至「漾濞站」（約 25 分鐘）➔ 打車約 20 分鐘入園。</li><li><strong>客運備案</strong>：興盛路客運站搭往漾濞班車，告知司機在「石門關路口」下車轉接駁。</li></ul>",
+            maps: [
+              { label: "蒼山石門關景區", q: "大理苍山石门关景区" },
+              { label: "大理站", q: "大理站" },
+              { label: "漾濞站", q: "漾濞站" }
+            ]
+          },
+          {
+            time: "10:30–13:30",
+            title: "入園搭電瓶車 ➔ 峽谷 2–3 小時省力看景",
+            desc: "務必搭景區電瓶車進峽谷口！依序看 <strong>福緣橋、天開石門、高空玻璃棧道（懼高可略過走谷底木棧道）、網紅天然溶洞洗手間、瀑布清潭</strong>，視體力折返。可順遊 <strong>雲上村莊（光明村）</strong> 看千年核桃神樹。",
+            maps: [
+              { label: "雲上村莊光明村", q: "漾濞光明村云上村庄" }
+            ]
+          },
+          {
+            time: "13:30–15:00",
+            title: "河畔餐廳「漾濞核桃宴」＆ 山谷天然溫泉",
+            desc: "在大理石門關溫泉度假酒店·河畔餐廳吃 <strong>核桃燉土雞湯、彝家羊肉湯、農家卷粉</strong>；若有帶泳衣，可泡地下 600 米天然硫磺碳酸溫泉解乏（也可提前買「門票＋溫泉」套票）。",
+            maps: [
+              { label: "石門關溫泉酒店·河畔餐廳", q: "大理石门关温泉度假酒店" }
+            ]
+          },
+          {
+            time: "15:00–16:30",
+            title: "返程回下關【汀嶼海岸美居】",
+            desc: "15:30 左右返程避開山區傍晚降溫，晚上在樓下大關邑夜市輕鬆吃飯休息。"
+          }
+        ],
+        guides: [
+          { title: "Trip.com｜石門關 2–3 小時徒步實測攻略", url: "https://hk.trip.com/moments/detail/dali-city-1445616-156025228/" },
+          { title: "攜程｜大理石門關深度遊記與高鐵轉乘資訊", url: "https://gs.ctrip.com/html5/you/travels/110000/4164292.html" }
+        ]
+      },
+      {
+        id: "day6",
+        label: "Day 6",
+        date: "12/11 (五)",
+        title: "高鐵 22 分鐘直達「巍山古城」➔ 下關歡送晚宴",
+        summary: "飯店離大理高鐵站僅 10 分鐘！巍山老店多在下午 14:00–15:00 收攤，務必一早先吃老王過江餌絲。晚上回飯店打包，注意明天行李規定！",
+        stayIdx: 3,
+        items: [
+          {
+            time: "08:45–10:10",
+            title: "汀嶼海岸美居 ➔ 大理站 ➔ 巍山站 ➔ 古城",
+            desc: "搭滴滴 10 分鐘到大理站，搭動車僅 <strong>22 分鐘</strong> 抵巍山站（提前在 12306/Trip.com 買來回票），出站打車 10 分鐘到拱辰樓。",
+            maps: [
+              { label: "大理站", q: "大理站" },
+              { label: "巍山站", q: "巍山站" },
+              { label: "巍山拱辰樓", q: "巍山古城拱辰楼" }
+            ]
+          },
+          {
+            time: "10:15–11:30",
+            title: "第一站早午餐：老王過江餌絲 ＋ 登拱辰樓",
+            desc: "必吃百年老店 <strong>老王過江餌絲</strong>（耙肉濃湯＋草果辣油），旁邊還有 <strong>蘇老三一古麵</strong> 與青豆小糕；吃完登明代 <strong>拱辰樓</strong> 看整片古瓦屋頂。",
+            maps: [
+              { label: "老王過江餌絲", q: "巍山老王过江饵丝" },
+              { label: "蘇老三一古麵", q: "苏老三一古面巍山" }
+            ]
+          },
+          {
+            time: "11:30–14:30",
+            title: "星拱樓 ➔ 南詔博物館 ➔ 崇正書院 ➔ 在地小吃",
+            desc: "慢逛 <strong>星拱樓</strong> 十字街、<strong>南詔博物館</strong>（週五正常開放）、<strong>先鋒巍山崇正書院</strong> 喝咖啡；午餐可加點 <strong>清芳餐廳</strong>（糟辣肉、木薑子雞）或 <strong>南外街楊氏卷粉</strong>、買牛乾巴真空包。",
+            maps: [
+              { label: "星拱樓", q: "巍山古城星拱楼" },
+              { label: "南詔博物館", q: "巍山南诏博物馆" },
+              { label: "先鋒崇正書院", q: "先锋巍山崇正书院" },
+              { label: "清芳餐廳", q: "巍山清芳餐厅" },
+              { label: "楊氏卷粉", q: "南外街杨氏卷粉巍山" }
+            ]
+          },
+          {
+            time: "16:00–17:45",
+            title: "動車返大理 ➔ 買伴手禮回飯店放行李",
+            desc: "16:00 搭動車 22 分鐘回大理站，下關市區順買 <strong>嘉華現烤鮮花餅</strong>、下關沱茶／普洱茶。",
+            maps: [{ label: "嘉華鮮花餅(下關)", q: "嘉华鲜花饼大理下关" }]
+          },
+          {
+            time: "18:00–20:30",
+            title: "大理歡送晚宴：銅瓢牛肉火鍋 ＋ 打包行李",
+            desc: "在泰業國際廣場／大關邑周邊吃炭火 <strong>銅瓢牛肉火鍋</strong>！<br><div class='warn-box'>🚨 <strong>明日 (12/12) 登機必記</strong>：到大理機場務必告訴櫃檯「<strong>行李只掛到深圳 SZX，勿直掛桃園！</strong>」</div>",
+            maps: [{ label: "泰業國際廣場", q: "大理泰业国际广场" }]
+          }
+        ],
+        guides: [
+          { title: "去哪兒｜12月巍山古城深度攻略（動車、拱辰樓、南詔博物館）", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFfaqscwIHRrzvGnvH3Irq1Qlfu1vjiIWqZZ8PFgBPBywrGcmG3AYdkiil4SjWt1jtTyFRNJAIQJ-rf5PRDIWGu0UEC_by1hmIgNnBj8QK5Qv2SpecL52Gh7RobyFcZliT-p-QjHFMhFozBd4uU2reJ" },
+          { title: "Trip.com｜老王過江餌絲實測位置與早市收攤提醒", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6OGn3nJbxKQ22bc34w7kTFR7Ka_bcRKH3F5Y6DZKkR3Brq-LbEmSuw-LJ8cBO4zj8vaLBIGjZMbppyqZoQSVQ2kbYSse7CGdXvZ5wGf2dOcM9KnM2GzOp3c_LRV_Fmp2VrDbjM8K4Xzpamm-DNlkRPUqtt_NouQeIc-qOYXU=" }
+        ]
+      },
+      {
+        id: "day7",
+        label: "Day 7",
+        date: "12/12 (六)",
+        title: "大理飛深圳 ➔ 不回頭黃金購物動線（南油・華強北・Cee hoom）",
+        summary: "🚨 行李務必只掛到深圳 SZX！南油批發檔口與華強北都在 18:30–19:00 收攤，所以下午務必先衝南油、再趕華強北，晚上去東門或 Cee hoom。",
+        stayIdx: 4,
+        items: [
+          {
+            time: "08:30–13:10",
+            title: "大理起飛 (10:45) ➔ 深圳寶安機場 T3 (13:10)",
+            desc: "南航 CZ8704 國內線免過海關。報到時再三確認行李條只到 <strong>SZX 深圳</strong>！",
+            maps: [{ label: "深圳寶安機場 T3", q: "深圳宝安国际机场T3航站楼" }]
+          },
+          {
+            time: "13:10–14:05",
+            title: "領託運行李（放飯店 或 機場寄存）",
+            desc: "建議：聯絡 <strong>悅美四季酒店</strong> 24 小時免費接機先回飯店放箱（車程 10–15 分），或直接寄放機場 T3 行李寄存處最省時。",
+            maps: [{ label: "悅美四季酒店", q: "悦美四季酒店深圳宝安国际机场店" }]
+          },
+          {
+            time: "14:15–16:30",
+            title: "第一站：南油服裝批發市場（散客尋寶）",
+            desc: "地鐵 9/12 號線「南油站」F1 口。推薦去對散客最友好的 <strong>飛馬城、泰力服裝城、104–106 棟、109 棟</strong>。話術問「這件怎麼拿？」勿拉行李箱，穿貼身好套的打底衣。<br>周邊美食：珍香鵝燒臘、膳心記煲仔飯、潮汕小廚。",
+            maps: [
+              { label: "南油服裝批發中心樓", q: "南油服装批发中心楼" },
+              { label: "珍香鵝燒臘(南油)", q: "珍香鹅烧腊南油店" },
+              { label: "膳心記煲仔飯", q: "膳心记四宝煲仔饭南油动漫园店" }
+            ]
+          },
+          {
+            time: "16:50–18:45",
+            title: "第二站：華強北電子批發市場（18:30–19:00 打烊）",
+            desc: "南油搭地鐵或打車約 30–35 分鐘至「華強路／華強北站」。買 3C 配件、行充等（注意明日搭機鋰電池 100% 隨身手提）。",
+            maps: [{ label: "華強北", q: "深圳华强北" }]
+          },
+          {
+            time: "19:00–20:45",
+            title: "第三站：晚餐 ＋ 夜間買衫（現場二選一）",
+            desc: "<ul><li><strong>選項 A｜東門老街</strong>：1 號線 2 站到「老街站」（至 22:00），邊吃夜市小吃邊逛平價女裝。</li><li><strong>選項 B｜筍崗華海達＋萬象食家</strong>：7 號線 3 站到「筍崗站」（至 20:00），去萬象食家吃晚餐。</li></ul>",
+            maps: [
+              { label: "東門老街", q: "深圳东门老街" },
+              { label: "萬象食家(筍崗)", q: "深圳万象食家" }
+            ]
+          },
+          {
+            time: "21:00–22:35",
+            title: "第四站壓軸：Cee hoom 女裝市集 ➔ 回【悅美四季】打包",
+            desc: "搭地鐵 1 號線直達「固戍站」步行至紫荊花百貨 1F（營業至 <strong>22:30</strong>），明碼標價、8 間試衣間隨便試！逛完回飯店預約明早 <code>07:50</code> 免費送機班車並裝箱。",
+            maps: [
+              { label: "紫荊花百貨(Cee hoom)", q: "深圳紫荆花百货固戍一路" },
+              { label: "悅美四季酒店", q: "悦美四季酒店深圳宝安国际机场店" }
+            ]
+          }
+        ],
+        guides: []
+      },
+      {
+        id: "day8",
+        label: "Day 8",
+        date: "12/13 (日)",
+        title: "深圳寶安機場 T3 ➔ 桃園機場 T2 溫暖返家",
+        summary: "輕鬆搭早班機返台！所有行動電源、耳機、相機電池務必隨身手提。",
+        stayIdx: null,
+        items: [
+          {
+            time: "07:30–08:05",
+            title: "起床退房 ➔ 搭飯店免費送機班車至 T3",
+            desc: "車程約 10–15 分鐘直達深圳寶安機場 T3 航站樓。",
+            maps: [{ label: "深圳寶安機場 T3", q: "深圳宝安国际机场T3航站楼" }]
+          },
+          {
+            time: "08:15–10:30",
+            title: "辦理南航 CZ3087 登機託運與安檢",
+            desc: "新買衣物與非電池戰利品全部託運，鋰電池／行動電源 100% 隨身手提。"
+          },
+          {
+            time: "10:30–12:25",
+            title: "深圳寶安 T3 ➔ 桃園國際機場 T2",
+            desc: "平安抵達溫暖的家，結束愉快的 9 天 8 夜旅程！"
+          }
+        ],
+        guides: []
+      }
+    ];
+
+    const checklistGroups = [
+      {
+        title: "🛂 證件與支付（出發前必確認）",
+        items: [
+          "台胞證（確認效期）＋ 護照 ＋ 電子機票行程單截圖",
+          "支付寶／微信支付（綁定信用卡並完成實名認證）",
+          "高德地圖 App、大眾點評 App、中國鐵路 12306／Trip.com",
+          "中港上網卡或原號漫遊（免翻牆且方便收簡訊）",
+          "少量人民幣現金（備著用於寂照庵等訊號較弱處或小攤）"
+        ]
+      },
+      {
+        title: "🧳 行李與 3C 規範（南航直掛／勿直掛）",
+        items: [
+          "【12/05 專用】每人準備 1 個「廣州過夜隨身包」（12/06 換洗衣物、盥洗保濕）",
+          "行動電源（須有清晰規格／3C 標示）、相機電池、藍牙耳機 100% 隨身手提",
+          "【12/12 關鍵】大理報到時告知地勤「行李只掛到深圳 SZX，勿直掛桃園」"
+        ]
+      },
+      {
+        title: "🧥 12 月大理穿搭與隨身用品",
+        items: [
+          "洋蔥式保暖：發熱衣、毛衣、防風羽絨／衝鋒衣、圍巾、毛帽",
+          "白色／米白／駝色／亮色系外套（洱海與理想邦拍照最出片）",
+          "抓地力佳的防滑運動鞋／健行鞋（古城石板路＋石門關棧道用）",
+          "太陽眼鏡、防曬霜、保濕乳液、護唇膏、保溫水壺",
+          "【12/10 石門關泡湯】自備泳衣",
+          "常備藥品（腸胃藥、暈車藥、感冒藥、個人慢性病用藥）"
+        ]
+      },
+      {
+        title: "📞 預約與訂票事項",
+        items: [
+          "入住前 1 天向【廣州高斯公寓】確認 12/06 早上 05:30–05:45 免費送機",
+          "入住【慢庭私享庭院】時可請管家代訂 12/08 洱海東岸 3 人包車",
+          "12/07 中午／晚上可搶 12/08【楊麗萍太陽宮】免費名額（或現場點 ¥128 下午茶）",
+          "提前在 12306／Trip.com 預訂 12/11「大理站 ⇄ 巍山站」來回動車票",
+          "12/11 入住時向【悅美四季酒店】或落地前預約免費接送機班車"
+        ]
+      }
+    ];
+
+    let activeDayIdx = 0;
+
+    function switchMode(mode, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['itinerary', 'stays', 'checklist'].forEach(m => {
+        document.getElementById('view-' + m).classList.toggle('hidden', m !== mode);
+      });
+    }
+
+    function renderDayPills() {
+      const wrap = document.getElementById('dayPills');
+      wrap.innerHTML = daysData.map((d, i) => `
+        <button class="day-pill ${i === activeDayIdx ? 'active' : ''}" onclick="selectDay(${i})">
+          <span class="d-num">${d.label}</span>
+          <span class="d-date">${d.date.split(' ')[0]}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectDay(idx) {
+      activeDayIdx = idx;
+      renderDayPills();
+      renderDayContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDayContent() {
+      const d = daysData[activeDayIdx];
+      const stay = d.stayIdx !== null ? staysData[d.stayIdx] : null;
+
+      let stayHtml = '';
+      if (stay) {
+        stayHtml = `
+          <div class="stay-mini">
+            <div class="stay-mini-title">🏨 當晚住宿｜${stay.name}</div>
+            <div class="stay-mini-note">${stay.area}</div>
+            <div class="btn-group">
+              ${stay.links.map(l => `<a class="${l.ext ? 'ext-btn' : 'amap-btn'}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const itemsHtml = d.items.map(item => `
+        <div class="timeline-item">
+          <span class="time-badge">${item.time}</span>
+          <h3 class="timeline-title">${item.title}</h3>
+          <div class="timeline-desc">${item.desc}</div>
+          ${item.maps ? `
+            <div class="btn-group">
+              ${item.maps.map(m => `<a class="amap-btn" href="${amap(m.q)}" target="_blank" rel="noopener">📍 ${m.label}</a>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+
+      let guidesHtml = '';
+      if (d.guides && d.guides.length) {
+        guidesHtml = `
+          <div class="card">
+            <details class="guide-details">
+              <summary>📚 當日精選遊記與攻略網址（點擊展開 ${d.guides.length} 篇）</summary>
+              <ul class="guide-list">
+                ${d.guides.map(g => `<li><a href="${g.url}" target="_blank" rel="noopener">${g.title} ↗</a></li>`).join('')}
+              </ul>
+            </details>
+          </div>
+        `;
+      }
+
+      document.getElementById('dayContent').innerHTML = `
+        <div class="card day-header">
+          <h2>${d.label}｜${d.date}：${d.title}</h2>
+          <div class="highlight-box">💡 ${d.summary}</div>
+          ${stayHtml}
+        </div>
+        ${itemsHtml}
+        ${guidesHtml}
+      `;
+    }
+
+    function renderStays() {
+      document.getElementById('view-stays').innerHTML = staysData.map(s => `
+        <div class="card">
+          <span class="time-badge">${s.dates}</span>
+          <h3 class="timeline-title">${s.name}</h3>
+          <p style="margin:0 0 8px;color:var(--text-muted);font-size:15px;">📍 ${s.area}</p>
+          <ul style="margin:0;padding-left:20px;font-size:15.5px;">
+            ${s.highlights.map(h => `<li style="margin-bottom:4px;">${h}</li>`).join('')}
+          </ul>
+          <div class="btn-group">
+            ${s.links.map(l => `<a class="${l.ext ? 'ext-btn' : 'amap-btn'}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const STORAGE_KEY = 'dali_trip_2026_checklist_v1';
+    function loadChecks() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+    function saveChecks(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function toggleCheck(key) {
+      const state = loadChecks();
+      state[key] = !state[key];
+      saveChecks(state);
+      renderChecklist();
+    }
+
+    function resetChecks() {
+      saveChecks({});
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const state = loadChecks();
+      let total = 0, done = 0;
+      const groupsHtml = checklistGroups.map((g, gi) => {
+        const itemsHtml = g.items.map((text, ii) => {
+          const key = `g${gi}_i${ii}`;
+          total++;
+          const isDone = !!state[key];
+          if (isDone) done++;
+          return `
+            <label class="check-item ${isDone ? 'done' : ''}">
+              <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheck('${key}')" />
+              <span>${text}</span>
+            </label>
+          `;
+        }).join('');
+        return `
+          <div class="card">
+            <h3 class="check-group-title">${g.title}</h3>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join('');
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('view-checklist').innerHTML = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>準備進度：${done} / ${total}（${pct}%）</strong>
+            <button class="reset-btn" onclick="resetChecks()">全部重設</button>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+          <div style="font-size:14px;color:var(--text-muted);">勾選狀態會自動保存在此裝置的瀏覽器中。</div>
+        </div>
+        ${groupsHtml}
+      `;
+    }
+
+    renderDayPills();
+    renderDayContent();
+    renderStays();
+    renderChecklist();
+  </script>
+</body>
+</html>
