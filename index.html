@@ -25,6 +25,16 @@
     }
 
     * { box-sizing: border-box; }
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
@@ -92,6 +102,7 @@
       padding: 10px 4px;
       border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.18s ease;
     }
     .mode-btn.active {
@@ -122,6 +133,13 @@
       font-weight: 700;
       cursor: pointer;
       text-align: left;
+    }
+    .flight-chevron {
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+    .flight-banner.open .flight-chevron {
+      transform: rotate(180deg);
     }
     .flight-banner-body {
       padding: 14px 16px;
@@ -340,6 +358,48 @@
       padding: 7px 12px;
       border-radius: 10px;
       min-height: 38px;
+      cursor: pointer;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFF;
+      color: var(--primary);
+      border: 1px solid #B7D4DC;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      min-height: 38px;
+      cursor: pointer;
+    }
+    .copy-btn.copied {
+      background: var(--ok-light);
+      color: var(--ok);
+      border-color: #A7D7BE;
+    }
+    .day-pager {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .pager-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .pager-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+      box-shadow: none;
     }
 
     /* Guides collapsible */
@@ -437,9 +497,9 @@
 
     <!-- Flight & Luggage Key Alert -->
     <section class="flight-banner" id="flightBanner">
-      <button class="flight-banner-head" onclick="document.getElementById('flightBanner').classList.toggle('open')">
+      <button class="flight-banner-head" aria-expanded="false" onclick="toggleFlightBanner(this)">
         <span>✈️ 航班與行李直掛關鍵提醒（點擊展開）</span>
-        <span>▾</span>
+        <span class="flight-chevron">▾</span>
       </button>
       <div class="flight-banner-body">
         <div class="flight-row">
@@ -623,8 +683,8 @@
           {
             time: "10:20–12:15",
             title: "領大件行李 ➔ 滴滴專車直達【塵微·逸尚】",
-            transit: "🚕 滴滴專車・約 30 km（45–50 分鐘）",
-            desc: "車程約 45–50 分鐘（車資約 ¥70–90），專車可直達文獻路門口免拖石板路。因明早換去同條路的「慢庭」，今晚只需取出當晚與明天換洗衣物。",
+            transit: "🚕 滴滴專車・約 30 km（45–50 分鐘）｜備案：🚌 機場快線 ¥25/人",
+            desc: "車程約 45–50 分鐘（車資約 ¥70–90），專車可直達文獻路門口免拖石板路（若尖峰叫不到滴滴，可搭機場快線 ¥25 至古城南門附近）。因明早換去同條路的「慢庭」，今晚只需取出當晚與明天換洗衣物。",
             maps: [{ label: "塵微·逸尚", q: "尘微逸尚御璟庭院美宿大理古城店" }]
           },
           {
@@ -887,7 +947,7 @@
             time: "08:45–10:30",
             title: "下關出發前往【蒼山石門關景區】",
             transit: "🚐 包車／🚕 滴滴約 45 km（40–50 分鐘）｜或 🚄 高鐵 25 分＋網約車 20 分",
-            desc: "<ul><li><strong>包車／滴滴（最推）</strong>：走大漾雲高速約 40–50 分鐘直達景區。</li><li><strong>高鐵＋網約車</strong>：飯店 10 分鐘到大理站 ➔ 動車至「漾濞站」（約 25 分鐘）➔ 打車約 20 分鐘入園。</li><li><strong>客運備案</strong>：興盛路客運站搭往漾濞班車，告知司機在「石門關路口」下車轉接駁。</li></ul>",
+            desc: "<ul><li><strong>包車／滴滴（最推）</strong>：走大漾雲高速約 40–50 分鐘直達景區。</li><li><strong>高鐵＋網約車</strong>：飯店 10 分鐘到大理站 ➔ 動車至「漾濞站」（約 25 分鐘）➔ 打車約 20 分鐘入園。</li><li><strong>客運備案</strong>：興盛路客運站搭往漾濞班車，告知司機在「石門關路口」下車轉接駁（<strong>回程最晚 15:00 需回到路口候車</strong>，避免天黑降溫）。</li></ul>",
             maps: [
               { label: "蒼山石門關景區", q: "大理苍山石门关景区" },
               { label: "大理站", q: "大理站" },
@@ -1015,7 +1075,9 @@
             maps: [
               { label: "南油服裝批發中心樓", q: "南油服装批发中心楼" },
               { label: "珍香鵝燒臘(南油)", q: "珍香鹅烧腊南油店" },
-              { label: "膳心記煲仔飯", q: "膳心记四宝煲仔饭南油动漫园店" }
+              { label: "膳心記煲仔飯", q: "膳心记四宝煲仔饭南油动漫园店" },
+              { label: "潮汕小廚(來福士)", q: "潮汕小厨来福士店深圳" },
+              { label: "雪鄉情東北菜", q: "雪乡情东北菜登良旗舰店" }
             ]
           },
           {
@@ -1046,7 +1108,13 @@
             ]
           }
         ],
-        guides: []
+        guides: [
+          { title: "香港 01｜深圳南油批發市場散客攻略", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQVRpMhQAN1S4cIupMkRJd-qpc0HY-IFudGvWftxW1ffcYF8EzKrIYspnfK-fjf0VLOg5_sSuY-lpThY0b5JNZD72xOXXOaMZgepmYI4OEv0a45ScfV5BTNkDGhshFosKS0kuYTFnmtsysTG2jFobFKeBGMhBGNWGsunpXRX17hg_7DZxW78AW4VT--BYrqLRcteZr0Z8x2Xy6OIYNHfKbhAqdrwkFERXd2CF_UHIKlTaZXoj5bGOXPVyKG4pE57Q-rK309N69UFXsKTLeckufiwSWUjWStg1SQUCHpLXYpL8bQGBmYMJboDGAjWKWSGKVkdWpJXEFMtlS96ApdlTnzgzPsWS42P1ZeUTapjpAM5-yJxWrvszO1QeFo6x_dY82lvhi9owp-DyT7lyW4itxJ-4mbNFsnh0hsU88g29-rg==" },
+          { title: "U Lifestyle｜南油散客買衫與樓棟攻略（一）", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH73Xqmg3efwpJxYV66k9d4u6hruNR0ZmtpP_YoBxWaZMStYvLYA_Y9odXo2i3btoDCpSMiiUKAKg-PSzqxolMiuZBbqesHUC2vwqXZ7UED9ry84ob7LAp1ZXEvbcBm8Ou5xnS9PQSVl7OTpN5E6LrcfCCl4YGgKofQVFbb0w-fEE_WVdDJMhCxwUl9xqZReEb6PzZerEme7aaB3-PdTbNt6DnXcZ8l_xMoOldKqs4Y" },
+          { title: "U Lifestyle｜南油散客買衫與樓棟攻略（二）", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFP5MRICWO17HuMj0ioM2h8obci7xkU46CWNOAid6KdPnBOStkNROtYTZMvJU5eFhcCcuZ4q-NoSztUDu-xvH9XdGiSYHn3tBsvWIGfJtIjYZCOxI8o7dAdxMTGesSg9CnnRbEhIRC40L8cYXYtLOevLtODOaQS8QmmURL203OY5AKuqfp0eql_3B6v5TfbUdO-JUeBzLE4ERdw4QJkyDDJFaAeGfLgWgofEFnJiy4=" },
+          { title: "豆瓣｜南油十幾棟大樓超詳細拆解（一）", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH5mXvNrWhr_ThsOlB3VFBnRNa-UErOdDHgc_7DTTCsBnaGfK17tbqgCvO9yHYOehWHhRrVB6lakjdDW6VGdjLy9Osj8QxyCPCYqBCoHav7bPX0cuhqXtDYuA==" },
+          { title: "什麼值得買｜南油原創設計與大廈解析", url: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIXsncgNffsvKw6PbMwOaWnkMeDeowDIi-BT9-QQaC0ZN2-SBxeYAByWIWJP4kf0m_tZebrF5oY6EXsU5vXdljAWokjSNvL1XRpHY3IsNk3SWACYe_4Ft_Mvk=" }
+        ]
       },
       {
         id: "day8",
@@ -1095,7 +1163,7 @@
         items: [
           "【12/05 專用】每人準備 1 個「廣州過夜隨身包」（12/06 換洗衣物、盥洗保濕）",
           "行動電源（須有清晰規格／3C 標示）、相機電池、藍牙耳機 100% 隨身手提",
-          "【12/12 關鍵】大理報到時告知地勤「行李只掛到深圳 SZX，勿直掛桃園」"
+          "<span class='tag-warn'>🚨 必記</span> 【12/12 回程關鍵】大理報到時告知地勤「<strong>行李只掛到深圳 SZX，勿直掛桃園！</strong>」"
         ]
       },
       {
@@ -1122,6 +1190,16 @@
     ];
 
     const tipsData = [
+      {
+        title: "📱 當地必備 App 與小程式速查",
+        items: [
+          "<strong>高德地圖</strong>：大陸境內導航、查即時路況與直接叫網約車最準確（點擊行程藍色「📍」按鈕即可開啟）。",
+          "<strong>支付寶／微信支付</strong>：綁定台灣信用卡並完成實名認證；內建「<strong>滴滴出行</strong>」小程式可直接叫專車，無需另外下載 App。",
+          "<strong>大眾點評</strong>：查真實評分（鎖定 4.6 分以上）、線上提前取號免排隊、購買團購券（常打 8–9 折）。",
+          "<strong>中國鐵路 12306／Trip.com</strong>：查詢與預訂「大理站 ⇄ 漾濞站（石門關）」、「大理站 ⇄ 巍山站」動車車票。",
+          "<strong>微信小程序「游大理／彩云通」</strong>：查詢大理景區直通車（古城南門／下關興盛路往石門關）時刻與購票。"
+        ]
+      },
       {
         title: "🌡️ 12 月氣候穿搭與高原適應",
         items: [
@@ -1158,6 +1236,12 @@
 
     let activeDayIdx = 0;
 
+    function toggleFlightBanner(btn) {
+      const banner = document.getElementById('flightBanner');
+      const isOpen = banner.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    }
+
     function switchMode(mode, btn) {
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -1180,7 +1264,36 @@
       activeDayIdx = idx;
       renderDayPills();
       renderDayContent();
+      document.querySelector('.day-pill.active')?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyText(text, btn) {
+      const done = () => {
+        const orig = btn.innerHTML;
+        btn.classList.add('copied');
+        btn.innerHTML = '✓ 已複製！';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = orig;
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); cb(); } catch {}
+      document.body.removeChild(ta);
     }
 
     function renderDayContent() {
@@ -1189,12 +1302,14 @@
 
       let stayHtml = '';
       if (stay) {
+        const safeAddr = `${stay.name}（${stay.area}）`.replace(/'/g, "\\'");
         stayHtml = `
           <div class="stay-mini">
             <div class="stay-mini-title">🏨 當晚住宿｜${stay.name}</div>
             <div class="stay-mini-note">${stay.area}</div>
             <div class="btn-group">
               ${stay.links.map(l => `<a class="${l.ext ? 'ext-btn' : 'amap-btn'}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}
+              <button class="copy-btn" onclick="copyText('${safeAddr}', this)">📋 複製地址</button>
             </div>
           </div>
         `;
@@ -1228,6 +1343,19 @@
         `;
       }
 
+      const prevDay = activeDayIdx > 0 ? daysData[activeDayIdx - 1] : null;
+      const nextDay = activeDayIdx < daysData.length - 1 ? daysData[activeDayIdx + 1] : null;
+      const pagerHtml = `
+        <div class="day-pager">
+          <button class="pager-btn" ${prevDay ? `onclick="selectDay(${activeDayIdx - 1})"` : 'disabled'}>
+            ${prevDay ? `← ${prevDay.label} (${prevDay.date.split(' ')[0]})` : '← 已是第一天'}
+          </button>
+          <button class="pager-btn" ${nextDay ? `onclick="selectDay(${activeDayIdx + 1})"` : 'disabled'}>
+            ${nextDay ? `${nextDay.label} (${nextDay.date.split(' ')[0]}) →` : '已是最後一天 →'}
+          </button>
+        </div>
+      `;
+
       document.getElementById('dayContent').innerHTML = `
         <div class="card day-header">
           <h2>${d.label}｜${d.date}：${d.title}</h2>
@@ -1236,23 +1364,28 @@
         </div>
         ${itemsHtml}
         ${guidesHtml}
+        ${pagerHtml}
       `;
     }
 
     function renderStays() {
-      document.getElementById('view-stays').innerHTML = staysData.map(s => `
-        <div class="card">
-          <span class="time-badge">${s.dates}</span>
-          <h3 class="timeline-title">${s.name}</h3>
-          <p style="margin:0 0 8px;color:var(--text-muted);font-size:15px;">📍 ${s.area}</p>
-          <ul style="margin:0;padding-left:20px;font-size:15.5px;">
-            ${s.highlights.map(h => `<li style="margin-bottom:4px;">${h}</li>`).join('')}
-          </ul>
-          <div class="btn-group">
-            ${s.links.map(l => `<a class="${l.ext ? 'ext-btn' : 'amap-btn'}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}
+      document.getElementById('view-stays').innerHTML = staysData.map(s => {
+        const safeAddr = `${s.name}（${s.area}）`.replace(/'/g, "\\'");
+        return `
+          <div class="card">
+            <span class="time-badge">${s.dates}</span>
+            <h3 class="timeline-title">${s.name}</h3>
+            <p style="margin:0 0 8px;color:var(--text-muted);font-size:15px;">📍 ${s.area}</p>
+            <ul style="margin:0;padding-left:20px;font-size:15.5px;">
+              ${s.highlights.map(h => `<li style="margin-bottom:4px;">${h}</li>`).join('')}
+            </ul>
+            <div class="btn-group">
+              ${s.links.map(l => `<a class="${l.ext ? 'ext-btn' : 'amap-btn'}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}
+              <button class="copy-btn" onclick="copyText('${safeAddr}', this)">📋 複製地址</button>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     const STORAGE_KEY = 'dali_trip_2026_checklist_v1';
