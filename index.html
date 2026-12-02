@@ -76,8 +76,8 @@
     /* Top Mode Tabs */
     .mode-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin-bottom: 14px;
       background: var(--surface-soft);
       padding: 6px;
@@ -87,9 +87,9 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
-      padding: 11px 8px;
+      padding: 10px 4px;
       border-radius: 10px;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -418,9 +418,10 @@
   <main class="container">
     <!-- Top Mode Switcher -->
     <nav class="mode-tabs" aria-label="主要切換">
-      <button class="mode-btn active" onclick="switchMode('itinerary', this)">📅 每日行程</button>
-      <button class="mode-btn" onclick="switchMode('stays', this)">🏨 住宿總覽</button>
-      <button class="mode-btn" onclick="switchMode('checklist', this)">✅ 行前清單</button>
+      <button class="mode-btn active" onclick="switchMode('itinerary', this)">📅 每日</button>
+      <button class="mode-btn" onclick="switchMode('stays', this)">🏨 住宿</button>
+      <button class="mode-btn" onclick="switchMode('tips', this)">💡 攻略</button>
+      <button class="mode-btn" onclick="switchMode('checklist', this)">✅ 清單</button>
     </nav>
 
     <!-- Flight & Luggage Key Alert -->
@@ -456,7 +457,10 @@
     <!-- VIEW 2: STAYS -->
     <section id="view-stays" class="hidden"></section>
 
-    <!-- VIEW 3: CHECKLIST -->
+    <!-- VIEW 3: TIPS & GUIDES -->
+    <section id="view-tips" class="hidden"></section>
+
+    <!-- VIEW 4: CHECKLIST -->
     <section id="view-checklist" class="hidden"></section>
   </main>
 
@@ -854,7 +858,7 @@
           {
             time: "10:30–13:30",
             title: "入園搭電瓶車 ➔ 峽谷 2–3 小時省力看景",
-            desc: "務必搭景區電瓶車進峽谷口！依序看 <strong>福緣橋、天開石門、高空玻璃棧道（懼高可略過走谷底木棧道）、網紅天然溶洞洗手間、瀑布清潭</strong>，視體力折返。可順遊 <strong>雲上村莊（光明村）</strong> 看千年核桃神樹。",
+            desc: "開放時間 <code>08:30–18:30</code>（17:00 停止入園），網購「門票＋電瓶車＋棧道」套票約 ¥128–168。務必搭景區電瓶車進峽谷口！依序看 <strong>福緣橋、天開石門、高空玻璃棧道（全線 1,550m・玻璃段 80m・懼高可走谷底木棧道）、網紅天然溶洞洗手間、瀑布清潭</strong>。可順遊 <strong>雲上村莊（光明村）</strong> 看 1,160 年核桃神樹。",
             maps: [
               { label: "雲上村莊光明村", q: "漾濞光明村云上村庄" }
             ]
@@ -958,7 +962,7 @@
           {
             time: "14:15–16:30",
             title: "第一站：南油服裝批發市場（散客尋寶）",
-            desc: "地鐵 9/12 號線「南油站」F1 口。推薦去對散客最友好的 <strong>飛馬城、泰力服裝城、104–106 棟、109 棟</strong>。話術問「這件怎麼拿？」勿拉行李箱，穿貼身好套的打底衣。<br>周邊美食：珍香鵝燒臘、膳心記煲仔飯、潮汕小廚。",
+            desc: "檔口 <code>10:30–18:30/19:00</code> 營業（上衣 ¥80–180、大衣 ¥300–800+），地鐵 9/12 號線「南油站」F1 口。<ul><li><strong>🟢 散客友好區</strong>：飛馬城（一二期）、泰力服裝城、109 棟錦都（新中式/真絲）、102 棟（配飾）、104–106 棟（高性價比平替）。</li><li><strong>🗣️ 話術</strong>：別拉行李箱、別說「自己穿」，問「<strong>老闆，這件怎麼拿？</strong>」；90% 無試衣間，穿貼身打底衣、售出不退換先檢查瑕疵。</li></ul>周邊美食：珍香鵝燒臘、膳心記煲仔飯、潮汕小廚。",
             maps: [
               { label: "南油服裝批發中心樓", q: "南油服装批发中心楼" },
               { label: "珍香鵝燒臘(南油)", q: "珍香鹅烧腊南油店" },
@@ -1063,12 +1067,47 @@
       }
     ];
 
+    const tipsData = [
+      {
+        title: "🌡️ 12 月氣候穿搭與高原適應",
+        items: [
+          "<strong>大理氣溫</strong>：白天出太陽 <code>15–20°C</code> 舒適，早晚與海邊強風可降至 <code>3–8°C</code>；廣州／深圳白天約 <code>18–24°C</code> 較暖和。",
+          "<strong>洋蔥式穿搭</strong>：發熱衣＋針織衫＋防風羽絨／衝鋒衣＋圍巾；洱海與理想邦推薦穿<strong>米白、駝色或亮色系外套</strong>拍照最出片。",
+          "<strong>海拔約 2,000m</strong>：首日（12/06）動作放慢、多喝溫水、勿飲過量烈酒；紫外線極強且乾燥，墨鏡、防曬、護唇膏、乳液必備。"
+        ]
+      },
+      {
+        title: "🍲 大理美食必點與 12 月避坑",
+        items: [
+          "<strong>菌菇季節真相</strong>：純野生菌產季為 6–10 月，12 月吃菌湯鍋請選「<strong>烏骨雞火腿熬底＋當季鮮菌／火塘烤肉</strong>」，並務必依店員計時器煮熟才可喝湯！",
+          "<strong>冬日最肥美必吃</strong>：銅瓢牛肉火鍋、白族酸木瓜魚、巍山老王過江餌絲（14:00–15:00 打烊）、漾濞核桃燉土雞湯、喜洲現烤破酥粑粑（鹹＋甜）。",
+          "<strong>避開古城地雷</strong>：避開復興路拉客商業餐廳，鎖定<strong>玉洱路、新民路、文獻路、北門菜市場</strong>；先在「大眾點評」線上取號免乾等（常有 8–9 折團購）。"
+        ]
+      },
+      {
+        title: "⛰️ 蒼山石門關實戰數據與交通平台",
+        items: [
+          "<strong>時間與票價</strong>：全年 <code>08:30–18:30</code>（17:00 停入園）；門票約 ¥99–120，網購「門票＋電瓶車＋玻璃棧道」套票約 ¥128–168（含溫泉套票更划算）。",
+          "<strong>安全與省力</strong>：全線棧道 1,550m（玻璃段 80m、落差 170m），近水棧道微滑必穿<strong>防滑運動鞋</strong>；懼高可略過玻璃段直接走谷底木棧道。",
+          "<strong>交通查詢</strong>：高鐵用 <strong>12306</strong> 查「大理站 ⇄ 漾濞站」（約 25 分鐘）；直通車用微信小程序「<strong>游大理</strong>」「<strong>彩云通</strong>」；客運備案最晚 15:00 回石門關路口候車。"
+        ]
+      },
+      {
+        title: "👗 深圳南油服裝市場散客實戰守則",
+        items: [
+          "<strong>時間與價位</strong>：批發檔口 <code>10:30–18:30/19:00</code>，上衣約 ¥80–180、外套／羊毛大衣約 ¥300–800+。",
+          "<strong>樓棟分級</strong>：🟢 <strong>散客最友好</strong>（飛馬城、泰力、109 棟、102 棟配飾、104–106 棟平替、貴航大廈）；🟡 <strong>韓系網紅</strong>（107–108、110–111 棟）；🔴 <strong>純批發高端</strong>（金暉、聚道中心，多不可試穿）。",
+          "<strong>避坑 4 守則</strong>：① 勿拉行李箱改背托特包 ② 改問「<strong>老闆，這件怎麼拿？</strong>」③ 可與旅伴拼單問混批 ④ 90% 無試衣間且售出不退換，穿貼身打底衣並當場檢查線頭瑕疵。"
+        ]
+      }
+    ];
+
     let activeDayIdx = 0;
 
     function switchMode(mode, btn) {
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      ['itinerary', 'stays', 'checklist'].forEach(m => {
+      ['itinerary', 'stays', 'tips', 'checklist'].forEach(m => {
         document.getElementById('view-' + m).classList.toggle('hidden', m !== mode);
       });
     }
@@ -1220,9 +1259,21 @@
       `;
     }
 
+    function renderTips() {
+      document.getElementById('view-tips').innerHTML = tipsData.map(t => `
+        <div class="card">
+          <h3 class="timeline-title" style="color:var(--primary);margin-bottom:10px;">${t.title}</h3>
+          <ul style="margin:0;padding-left:20px;font-size:15.5px;">
+            ${t.items.map(item => `<li style="margin-bottom:8px;">${item}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
     renderDayPills();
     renderDayContent();
     renderStays();
+    renderTips();
     renderChecklist();
   </script>
 </body>
